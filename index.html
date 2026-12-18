@@ -12,7 +12,7 @@
 <meta property="og:title" content="Фактура вживую — мастер-класс по декоративной штукатурке">
 <meta property="og:description" content="Сделайте два выкраса на бесплатном мастер-классе. После занятия получите персональную скидку 20% на декоративные материалы.">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;sha256-jvNjrqYPqT4aW6IMDa+Ge6NXCYwQawhJAK8H1LdQJww=&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; form-action &#39;self&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;sha256-kHXX0u/8ZLlfmMWrRNkQIDFL5k+T7eNXwXX+ev4nF94=&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; form-action &#39;self&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;">
 <link rel="canonical" href="https://xoxlomaaa.github.io/faktura-vzhivuyu/">
 <meta property="og:url" content="https://xoxlomaaa.github.io/faktura-vzhivuyu/">
 <meta property="og:image" content="https://xoxlomaaa.github.io/faktura-vzhivuyu/assets/preview-social-20.jpg">
@@ -534,11 +534,35 @@ details[data-disclosure-motion] > :not(summary){overflow:hidden;overflow-anchor:
 .section-intro{position:sticky;top:44px}
 
 .checkbox{display:flex;align-items:flex-start;gap:12px;cursor:pointer;margin:16px 0 24px;font-weight:510}
-.checkbox input,.route-option input{width:20px;height:20px;flex:none;accent-color:var(--ruby);margin:2px 0}
+.checkbox input,.route-option input{
+  appearance:none;
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  flex:none;
+  margin:2px 0;
+  border:1.5px solid #847c73;
+  background:#fff;
+  accent-color:var(--ruby);
+  transition:background-color .16s,border-color .16s;
+}
+.route-option input{border-radius:50%}
+.checkbox input{border-radius:6px}
+.checkbox input:checked,.route-option input:checked{border-color:var(--ruby);background:var(--ruby)}
+.checkbox input::before,.route-option input::before{content:"";opacity:0;transition:opacity .16s}
+.checkbox input:checked::before,.route-option input:checked::before{opacity:1}
+.checkbox input::before{width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.route-option input::before{width:7px;height:7px;border-radius:50%;background:#fff}
+@media(forced-colors:active){
+  .checkbox input,.route-option input{appearance:auto}
+  .checkbox input::before,.route-option input::before{content:none}
+}
 .checkbox:has(:checked){color:var(--wine)}
 .signup {
   background: #f0ebe3;
   padding: clamp(52px, 6vw, 94px) 0;
+  overflow-anchor: none;
 }
 .signup-inner {
   grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
@@ -616,16 +640,19 @@ details[data-disclosure-motion] > :not(summary){overflow:hidden;overflow-anchor:
   font-size: .94rem;
 }
 .questionnaire-panel{background:var(--paper);border-radius:22px;padding:clamp(24px,3.2vw,52px)}
+:is(.questionnaire-panel,.booking-document) :is(button,label,input){-webkit-tap-highlight-color:transparent}
 .questionnaire-count{font-size:.92rem;color:var(--wine);font-weight:620;margin:14px 0}
 .progress{height:4px;background:var(--clay);border-radius:8px;overflow:hidden}
 .progress:before{content:"";display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--quiz-progress, .25));background:var(--ruby);transition:transform .18s var(--ease)}
 legend,.questionnaire-panel h3{font-size:clamp(1.45rem,2.1vw,2rem);margin-bottom:20px}
 .route-option{display:flex;align-items:center;min-height:44px;padding:12px 15px;gap:14px;cursor:pointer;border:1px solid var(--line);border-radius:14px;transition:background .16s,border-color .16s}
 .route-option+.route-option{margin-top:9px}
-.route-option:has(input:focus-visible) { border-color: var(--wine); }
+.route-option:has(input:focus-visible) { outline: 1.5px solid var(--wine); outline-offset: 2px; }
 .questionnaire-panel .route-option input:focus-visible { outline: none; }
 .route-option:has(:checked){background:#fff1f4;border-color:var(--ruby)}
 .questionnaire-actions{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.questionnaire-actions .icon,#edit-contact .icon,.form-documents .icon{width:16px;height:16px}
+.back-icon{transform:rotate(180deg)}
 #application:not([hidden]) { animation: booking-enter .34s var(--ease) both; }
 #qualification-form fieldset:not([hidden]), .form-success:not([hidden]) { animation: appear .23s var(--ease) both; }
 #application-title { margin-bottom: 12px; }
@@ -635,41 +662,53 @@ legend,.questionnaire-panel h3{font-size:clamp(1.45rem,2.1vw,2rem);margin-bottom
   to { opacity: 1; transform: none; }
 }
 #application-form{margin-top:24px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#application-form label:not(.checkbox){font-size:.95rem;display:block;font-weight:570;margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-field{min-width:0;margin-bottom:16px}
+.form-field label{font-size:.95rem;display:block;font-weight:570}
 .optional{font-size:.84rem;color:var(--muted);font-weight:430}
-#application-form input:not([type=checkbox]){background:white;border-radius:12px;border:1px solid #a8a6a2;padding:13px 15px;display:block;width:100%;font-size:1rem;margin-top:6px;min-width:0}
+.form-field input{background:white;border-radius:12px;border:1px solid #8b8378;padding:13px 15px;display:block;width:100%;font-size:1rem;margin-top:6px;min-width:0}
 ::placeholder{color:#696861;opacity:1}
 .questionnaire-panel :is(button, a, input[type=radio], input[type=checkbox]):focus-visible {
   outline: 1.5px solid var(--wine);
   outline-offset: 3px;
 }
-#application-form input:not([type=checkbox]) {
-  transition: border-color .16s, box-shadow .16s;
+.form-field input {
+  transition: border-color .16s, background-color .16s, box-shadow .16s;
 }
-#application-form input:not([type=checkbox]):focus {
+.form-field input:focus {
   outline: none;
-  border-color: var(--green);
-  box-shadow: inset 0 0 0 1px var(--green);
-}
-#application-form input[aria-invalid=true]:not([type=checkbox]) {
   border-color: var(--wine);
-  box-shadow: inset 0 0 0 1px var(--wine);
+  box-shadow: 0 0 0 3px #c5004814;
 }
-#application-form input[type=checkbox][aria-invalid=true] {
+.form-field input[aria-invalid=true] {
+  border-color: var(--wine);
+  background: #fff4f6;
+}
+.questionnaire-panel input[type=checkbox][aria-invalid=true] {
   outline: 1.5px solid var(--wine);
   outline-offset: 2px;
 }
 #lead-phone { font-variant-numeric: tabular-nums; }
 .booking-consent { margin: 20px 0; }
-.booking-consent .checkbox { margin: 0; font-size: .9rem; }
+.booking-consent .checkbox { margin: 0; min-height: 44px; font-size: .9rem; }
 .form-documents {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 14px;
+  gap: 4px 12px;
   margin-left: 32px;
 }
-.form-documents button,
+.form-documents button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--wine);
+  font-size: .86rem;
+  font-weight: 580;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .footer-policy {
   min-height: 40px;
   color: var(--muted);
@@ -680,9 +719,35 @@ legend,.questionnaire-panel h3{font-size:clamp(1.45rem,2.1vw,2rem);margin-bottom
 }
 .form-documents button:hover,
 .footer-policy:hover { color: var(--wine); }
-.form-error,.form-success{margin-top:12px}
-.form-error{color:#a51127}
-.form-success{color:#294934;font-weight:600}
+.form-documents button:active{color:var(--ruby)}
+.field-error,.form-error,.form-success{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  color:var(--wine);
+  font-size:.86rem;
+  line-height:1.42;
+}
+.field-error:not([hidden]),.form-error:not([hidden]){animation:appear .2s var(--ease) both}
+.field-error{margin-top:7px}
+#quiz-error{margin-bottom:12px}
+.form-error,.form-success{margin-top:12px;padding:11px 13px;border-radius:12px;background:#fae9ef;font-weight:560}
+.field-error::before,.form-error::before,.form-success::before{
+  content:"!";
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:16px;
+  height:16px;
+  margin-top:1px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  font-size:11px;
+  font-weight:740;
+  line-height:1;
+}
+.form-success{color:#294934;background:#edf2ea}
+.form-success::before{content:"✓"}
 #edit-contact{margin-top:8px;color:var(--muted)}
 footer{gap:28px;font-size:.92rem;padding-block:38px}
 footer .wordmark{margin-right:auto;font-size:1.15rem}
@@ -705,6 +770,14 @@ html:has(dialog[open]){overflow:hidden}
   z-index: 1;
   height: 0;
 }
+.booking-document .close {
+  color: var(--wine);
+  background: #f9e9ef;
+  box-shadow: none;
+  transition: background-color .18s, color .18s, transform .15s var(--ease);
+}
+.booking-document .close:active { transform: scale(.94); }
+.booking-document .close:focus-visible { outline-width: 1.5px; outline-offset: 3px; }
 .booking-document-body {
   padding: clamp(23px, 5vw, 46px);
 }
@@ -740,6 +813,7 @@ dialog[open]{animation:window-in .23s var(--ease)}
 
  .book:hover{background:#7d002c}
  .close:hover{background:var(--ink);color:white}
+ .booking-document .close:hover{background:var(--wine);color:white}
 
 
  .product:hover { transform: translateY(-2px); }
@@ -997,7 +1071,7 @@ dialog[open]{animation:window-in .23s var(--ease)}
   }
 }
 </style>
-<script src="assets/site-2e4e35b34ad9.js" defer></script>
+<script src="assets/site-3149bb19a695.js" defer></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1007,6 +1081,7 @@ dialog[open]{animation:window-in .23s var(--ease)}
 <symbol id="float" viewBox="0 0 48 48"><path d="M9 29 3 35l12 9 30-26-12-8-5 4M14 32l4-4m9-8 7-6"/><path class="rub" d="m9 24 16-14q4-3 7 1t-1 6L15 31q-4 3-7-1t1-6Z"/></symbol>
 
 <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 
 <symbol id="swipe" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
 <symbol id="stack" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
@@ -1213,13 +1288,14 @@ dialog[open]{animation:window-in .23s var(--ease)}
   </dl>
 </div>
 <div class="questionnaire-panel" id="registration" tabindex="-1" aria-label="Запись на мастер-класс">
-<form id="qualification-form">
+<form id="qualification-form" novalidate>
         <h3 class="quiz-title">Записаться на мастер-класс</h3>
         <p class="quiz-intro">Четыре вопроса помогут подобрать задания для практики.</p>
         <div class="quiz-progress">
           <div class="progress" aria-hidden="true"></div>
           <p id="questionnaire-count" class="questionnaire-count">Вопрос 1 из 4</p>
         </div>
+        <p id="quiz-error" class="field-error" role="alert" hidden></p>
         <fieldset id="experience-step">
           <legend tabindex="-1">Уже делали декор в интерьере?</legend>
           <label class="route-option"><input type="radio" name="experience" value="facade" required><span>Пока работаю с фасадами</span></label>
@@ -1249,32 +1325,44 @@ dialog[open]{animation:window-in .23s var(--ease)}
           <label class="route-option"><input type="radio" name="project" value="none" required><span>Пока нет</span></label>
         </fieldset>
         <div class="questionnaire-actions">
-          <button id="questionnaire-back" class="quiet-button" type="button" hidden>Назад</button>
-          <button id="questionnaire-next" class="button" type="submit">Дальше</button>
+          <button id="questionnaire-back" class="quiet-button" type="button" hidden><svg class="icon back-icon" aria-hidden="true"><use href="#chevron"/></svg>Назад</button>
+          <button id="questionnaire-next" class="button" type="submit">Дальше<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
         </div>
       </form>
       <div id="application" hidden>
-      <h3 id="application-title" tabindex="-1">Записаться на мастер-класс</h3>
-      <p>На занятии вы сами сделаете два выкраса — гладкий и рельефный. Заберёте оба, чтобы показать свою работу заказчикам.</p>
-      <p class="booking-follow-up">Позвоним, предложим даты и расскажем, как добраться до шоурума.</p>
-      <form id="application-form" method="post" novalidate>
-      <div class="form-row">
-        <label for="lead-name">Имя<input id="lead-name" name="name" autocomplete="given-name" required maxlength="80" placeholder="Как к вам обращаться"></label>
-        <label for="lead-phone">Телефон<input id="lead-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 (___) ___-__-__"></label>
-      </div>
-      <label for="lead-extra">Компания или бригада <span class="optional">необязательно</span><input id="lead-extra" name="team" autocomplete="organization" maxlength="100" placeholder="Название"></label>
-      <div class="booking-consent">
-        <label class="checkbox" for="consent-input"><input id="consent-input" type="checkbox" required><span>Согласен на обработку персональных данных для связи по заявке</span></label>
-        <div class="form-documents">
-          <button type="button" data-document="consent-dialog" aria-haspopup="dialog">Текст согласия</button>
-          <button type="button" data-document="policy-dialog" aria-haspopup="dialog">Политика конфиденциальности</button>
-        </div>
-      </div>
-      <button class="button booking-cta" type="submit">Оставить заявку</button>
-      <p id="form-error" role="alert" class="form-error" hidden></p>
-      <p id="form-success" role="status" class="form-success" hidden></p>
-    </form>
-      <button class="quiet-button" type="button" id="edit-contact">Изменить ответы</button>
+        <h3 id="application-title" tabindex="-1">Записаться на мастер-класс</h3>
+        <p>На занятии вы сами сделаете два выкраса — гладкий и рельефный. Заберёте оба, чтобы показать свою работу заказчикам.</p>
+        <p class="booking-follow-up">Позвоним, предложим даты и расскажем, как добраться до шоурума.</p>
+        <form id="application-form" method="post" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="lead-name">Имя</label>
+              <input id="lead-name" name="name" autocomplete="given-name" required maxlength="80" placeholder="Как к вам обращаться" aria-describedby="lead-name-error">
+              <p id="lead-name-error" class="field-error" role="alert" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="lead-phone">Телефон</label>
+              <input id="lead-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 (___) ___-__-__" aria-describedby="lead-phone-error">
+              <p id="lead-phone-error" class="field-error" role="alert" hidden></p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="lead-extra">Компания или бригада <span class="optional">необязательно</span></label>
+            <input id="lead-extra" name="team" autocomplete="organization" maxlength="100" placeholder="Название">
+          </div>
+          <div class="booking-consent">
+            <label class="checkbox" for="consent-input"><input id="consent-input" type="checkbox" required aria-describedby="consent-input-error"><span>Согласен на обработку персональных данных для связи по заявке</span></label>
+            <p id="consent-input-error" class="field-error" role="alert" hidden></p>
+            <div class="form-documents">
+              <button type="button" data-document="consent-dialog" aria-haspopup="dialog">Текст согласия<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+              <button type="button" data-document="policy-dialog" aria-haspopup="dialog">Политика конфиденциальности<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+            </div>
+          </div>
+          <button class="button booking-cta" type="submit">Оставить заявку</button>
+          <p id="form-error" role="alert" class="form-error" hidden></p>
+          <p id="form-success" role="status" class="form-success" hidden></p>
+        </form>
+        <button class="quiet-button" type="button" id="edit-contact"><svg class="icon back-icon" aria-hidden="true"><use href="#chevron"/></svg>Изменить ответы</button>
       </div>
 </div></div></section>
 </main>
