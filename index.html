@@ -12,7 +12,7 @@
 <meta property="og:title" content="Фактура вживую — мастер-класс по декоративной штукатурке">
 <meta property="og:description" content="Сделайте два выкраса на бесплатном мастер-классе. После занятия получите персональную скидку 20% на декоративные материалы.">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;sha256-KOvRZoePC9qrCkVrj8swElHYH40FJsBM9uskB7lhW34=&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; form-action &#39;self&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;sha256-jvNjrqYPqT4aW6IMDa+Ge6NXCYwQawhJAK8H1LdQJww=&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; form-action &#39;self&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;">
 <link rel="canonical" href="https://xoxlomaaa.github.io/faktura-vzhivuyu/">
 <meta property="og:url" content="https://xoxlomaaa.github.io/faktura-vzhivuyu/">
 <meta property="og:image" content="https://xoxlomaaa.github.io/faktura-vzhivuyu/assets/preview-social-20.jpg">
@@ -428,11 +428,13 @@ figcaption { font-size: .8rem; margin-top: 10px; color: var(--muted); }
 .material-notes{margin-top:40px}
 summary{display:flex;align-items:center;gap:16px;list-style:none;font-size:clamp(1.08rem,1.45vw,1.35rem);font-weight:590;line-height:1.3;letter-spacing:-.02em;padding:23px 0}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"";margin-left:auto;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat;flex:none;width:32px;height:32px;border-radius:50%;transition:transform .25s var(--ease)}
-details[open] summary:after{transform:rotate(45deg);background-color:var(--ink);color:white}
+summary:after{content:"";margin-left:auto;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat;flex:none;width:32px;height:32px;border-radius:50%;transition:transform .25s var(--ease),background-color .2s,color .2s}
+details[open]:not([data-disclosure-motion="closing"]) summary:after{transform:rotate(45deg);background-color:var(--ink);color:white}
 details{border-top:1px solid #25262430}
 details:last-child{border-bottom:1px solid #25262430}
 details p{max-width:70ch;padding-right:2em}
+.coating-panel{display:flow-root}
+details[data-disclosure-motion] > :not(summary){overflow:hidden;overflow-anchor:none}
 .material-notes details p{max-width:90ch}
 .coating-layers {
   display: grid;
@@ -625,6 +627,7 @@ legend,.questionnaire-panel h3{font-size:clamp(1.45rem,2.1vw,2rem);margin-bottom
 .route-option:has(:checked){background:#fff1f4;border-color:var(--ruby)}
 .questionnaire-actions{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #application:not([hidden]) { animation: booking-enter .34s var(--ease) both; }
+#qualification-form fieldset:not([hidden]), .form-success:not([hidden]) { animation: appear .23s var(--ease) both; }
 #application-title { margin-bottom: 12px; }
 .booking-follow-up { margin-top: 10px; }
 @keyframes booking-enter {
@@ -763,8 +766,8 @@ dialog[open]{animation:window-in .23s var(--ease)}
 @media(max-width:1080px){
  .bar{height:72px;gap:16px}
  .book{margin-left:auto}
- nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:4px 5% 22px;box-shadow:0 14px 22px #43301a12}
- nav.open{display:grid;gap:0;animation:appear .2s var(--ease)}
+ nav{display:grid;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:4px 5% 22px;box-shadow:0 14px 22px #43301a12;visibility:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .16s,transform .19s var(--ease),visibility 0s .19s}
+ nav.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
  nav a{padding:13px 0;font-size:1rem;border-top:1px solid var(--line)}
  .menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px}
  .menu span,.menu span:after{width:23px;height:2px;background:var(--ink);display:block;transition:transform .2s var(--ease)}
@@ -994,7 +997,7 @@ dialog[open]{animation:window-in .23s var(--ease)}
   }
 }
 </style>
-<script src="assets/site-c59e3749b7c7.js" defer></script>
+<script src="assets/site-2e4e35b34ad9.js" defer></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1137,16 +1140,18 @@ dialog[open]{animation:window-in .23s var(--ease)}
   <section id="materials" class="material-notes">
     <details>
       <summary><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>Из чего складывается декоративное покрытие</summary>
-      <ol class="coating-layers">
-        <li><strong>Основание</strong><span>Стену выравнивают, убирают пыль и слабые участки. Под гладкое покрытие нужна особенно ровная поверхность.</span></li>
-        <li><strong>Грунт</strong><span>Подбирают под стену и декоративный состав. В некоторых системах нужен кварцевый грунт или грунт в цвет покрытия.</span></li>
-        <li><strong>Декоративный слой</strong><span>Известковый или полимерный состав наносят в один или несколько слоёв. Рисунок зависит от зерна наполнителя, нажима и движения кельмы.</span></li>
-        <li><strong>Защита по необходимости</strong><span>Совместимый воск, пропитку или лазурь добавляют, когда это предусмотрено системой. Защитный слой может менять блеск.</span></li>
-      </ol>
-      <p class="coating-note">Подготовку, грунт и финиш проверяйте по технической карте выбранного материала.</p>
-      <h3 id="products-title" class="shelf-title">Материалы для декоративного слоя</h3>
-      <p class="shelf-note">Листайте полку, чтобы посмотреть все три бренда</p>
-      <div class="products" id="products" role="region" aria-labelledby="products-title" tabindex="0"></div>
+      <div class="coating-panel">
+        <ol class="coating-layers">
+          <li><strong>Основание</strong><span>Стену выравнивают, убирают пыль и слабые участки. Под гладкое покрытие нужна особенно ровная поверхность.</span></li>
+          <li><strong>Грунт</strong><span>Подбирают под стену и декоративный состав. В некоторых системах нужен кварцевый грунт или грунт в цвет покрытия.</span></li>
+          <li><strong>Декоративный слой</strong><span>Известковый или полимерный состав наносят в один или несколько слоёв. Рисунок зависит от зерна наполнителя, нажима и движения кельмы.</span></li>
+          <li><strong>Защита по необходимости</strong><span>Совместимый воск, пропитку или лазурь добавляют, когда это предусмотрено системой. Защитный слой может менять блеск.</span></li>
+        </ol>
+        <p class="coating-note">Подготовку, грунт и финиш проверяйте по технической карте выбранного материала.</p>
+        <h3 id="products-title" class="shelf-title">Материалы для декоративного слоя</h3>
+        <p class="shelf-note">Листайте полку, чтобы посмотреть все три бренда</p>
+        <div class="products" id="products" role="region" aria-labelledby="products-title" tabindex="0"></div>
+      </div>
     </details>
   </section>
 
