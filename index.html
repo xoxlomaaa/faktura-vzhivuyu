@@ -12,7 +12,7 @@
 <meta property="og:title" content="Фактура вживую — мастер-класс по декоративной штукатурке">
 <meta property="og:description" content="Сделайте два выкраса на бесплатном мастер-классе. После занятия получите персональную скидку 20% на декоративные материалы.">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;sha256-6BkOZVTgQ2Ol8Gbpu9dtdR1oiK+XItz157SHKloATHQ=&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; form-action &#39;self&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;sha256-KOvRZoePC9qrCkVrj8swElHYH40FJsBM9uskB7lhW34=&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; form-action &#39;self&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;">
 <link rel="canonical" href="https://xoxlomaaa.github.io/faktura-vzhivuyu/">
 <meta property="og:url" content="https://xoxlomaaa.github.io/faktura-vzhivuyu/">
 <meta property="og:image" content="https://xoxlomaaa.github.io/faktura-vzhivuyu/assets/preview-social-20.jpg">
@@ -624,10 +624,17 @@ legend,.questionnaire-panel h3{font-size:clamp(1.45rem,2.1vw,2rem);margin-bottom
 .questionnaire-panel .route-option input:focus-visible { outline: none; }
 .route-option:has(:checked){background:#fff1f4;border-color:var(--ruby)}
 .questionnaire-actions{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#application:not([hidden]) { animation: booking-enter .34s var(--ease) both; }
+#application-title { margin-bottom: 12px; }
+.booking-follow-up { margin-top: 10px; }
+@keyframes booking-enter {
+  from { opacity: 0; transform: translateY(11px); }
+  to { opacity: 1; transform: none; }
+}
 #application-form{margin-top:24px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #application-form label:not(.checkbox){font-size:.95rem;display:block;font-weight:570;margin-bottom:16px}
-.optional,.form-note{font-size:.84rem;color:var(--muted);font-weight:430}
+.optional{font-size:.84rem;color:var(--muted);font-weight:430}
 #application-form input:not([type=checkbox]){background:white;border-radius:12px;border:1px solid #a8a6a2;padding:13px 15px;display:block;width:100%;font-size:1rem;margin-top:6px;min-width:0}
 ::placeholder{color:#696861;opacity:1}
 .questionnaire-panel :is(button, a, input[type=radio], input[type=checkbox]):focus-visible {
@@ -650,20 +657,30 @@ legend,.questionnaire-panel h3{font-size:clamp(1.45rem,2.1vw,2rem);margin-bottom
   outline: 1.5px solid var(--wine);
   outline-offset: 2px;
 }
-.form-policy {
-  display: block;
-  width: fit-content;
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: .88rem;
-  text-decoration: underline;
-}
 #lead-phone { font-variant-numeric: tabular-nums; }
-#consent-row{font-size:.9rem}
-.form-note,.form-error,.form-success{margin-top:12px}
+.booking-consent { margin: 20px 0; }
+.booking-consent .checkbox { margin: 0; font-size: .9rem; }
+.form-documents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-left: 32px;
+}
+.form-documents button,
+.footer-policy {
+  min-height: 40px;
+  color: var(--muted);
+  font-size: .86rem;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+.form-documents button:hover,
+.footer-policy:hover { color: var(--wine); }
+.form-error,.form-success{margin-top:12px}
 .form-error{color:#a51127}
 .form-success{color:#294934;font-weight:600}
-#questionnaire-edit,#edit-contact{margin-top:8px;color:var(--muted)}
+#edit-contact{margin-top:8px;color:var(--muted)}
 footer{gap:28px;font-size:.92rem;padding-block:38px}
 footer .wordmark{margin-right:auto;font-size:1.15rem}
 dialog{background:var(--paper);border:0;border-radius:22px;padding:0;width:min(760px,92vw);max-height:90dvh;color:inherit;overscroll-behavior:contain}
@@ -677,7 +694,29 @@ html:has(dialog[open]){overflow:hidden}
 .dialog-copy .maker{margin:-6px 0 16px}
 .dialog-copy dt{font-weight:650;margin-top:12px}
 .dialog-copy dd{color:var(--muted)}
-.text-link,.sources a,#consent-row a{text-decoration:underline;color:var(--wine)}
+.text-link,.sources a{text-decoration:underline;color:var(--wine)}
+
+.booking-document > form {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 0;
+}
+.booking-document-body {
+  padding: clamp(23px, 5vw, 46px);
+}
+.booking-document-body h2 {
+  margin-right: 35px;
+  font-size: clamp(1.48rem, 3.4vw, 2.25rem);
+  overflow-wrap: anywhere;
+}
+.booking-document-text {
+  margin-top: 18px;
+  color: var(--muted);
+}
+.booking-document-text .document-plain { white-space: pre-line; }
+.booking-document-text h3 { margin: 18px 0 6px; color: var(--ink); font-size: 1rem; }
+.booking-document-text p + p { margin-top: 10px; }
 
 
 .top{display:flex;align-items:center;justify-content:space-between;padding-block:28px}
@@ -955,7 +994,7 @@ dialog[open]{animation:window-in .23s var(--ease)}
   }
 }
 </style>
-<script src="assets/site-4bdf652957c5.js" defer></script>
+<script src="assets/site-c59e3749b7c7.js" defer></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1209,29 +1248,24 @@ dialog[open]{animation:window-in .23s var(--ease)}
           <button id="questionnaire-next" class="button" type="submit">Дальше</button>
         </div>
       </form>
-      <div id="qualification-result" hidden>
-        
-        <h3 id="route-title" tabindex="-1"></h3>
-        <p id="route-description"></p>
-        <div class="questionnaire-actions">
-          <button id="route-primary" class="button" type="button">Перейти к записи</button>
-        </div>
-        <button id="questionnaire-edit" class="quiet-button" type="button">Изменить ответы</button>
-      </div>
       <div id="application" hidden>
       <h3 id="application-title" tabindex="-1">Записаться на мастер-класс</h3>
-      <p id="application-intro"></p>
-      <p id="booking-unavailable" class="form-note" role="status" hidden>Онлайн-запись пока недоступна.</p>
-      <form id="application-form" method="post" novalidate hidden inert>
+      <p>На занятии вы сами сделаете два выкраса — гладкий и рельефный. Заберёте оба, чтобы показать свою работу заказчикам.</p>
+      <p class="booking-follow-up">Позвоним, предложим даты и расскажем, как добраться до шоурума.</p>
+      <form id="application-form" method="post" novalidate>
       <div class="form-row">
         <label for="lead-name">Имя<input id="lead-name" name="name" autocomplete="given-name" required maxlength="80" placeholder="Как к вам обращаться"></label>
         <label for="lead-phone">Телефон<input id="lead-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 (___) ___-__-__"></label>
       </div>
       <label for="lead-extra">Компания или бригада <span class="optional">необязательно</span><input id="lead-extra" name="team" autocomplete="organization" maxlength="100" placeholder="Название"></label>
-      <label id="consent-row" class="checkbox" hidden><input id="consent-input" type="checkbox"><span>Даю <a id="consent-link" target="_blank" rel="noopener">согласие на обработку данных</a> для связи по заявке.</span></label>
-      <button class="button booking-cta" type="submit">Записаться на мастер-класс</button>
-      <a class="form-policy" id="policy-link" href="https://ceresitshop.ru/policy" target="_blank" rel="noopener">Политика конфиденциальности</a>
-      <p id="form-mode" class="form-note">Предпросмотр. Контакты не отправляются.</p>
+      <div class="booking-consent">
+        <label class="checkbox" for="consent-input"><input id="consent-input" type="checkbox" required><span>Согласен на обработку персональных данных для связи по заявке</span></label>
+        <div class="form-documents">
+          <button type="button" data-document="consent-dialog" aria-haspopup="dialog">Текст согласия</button>
+          <button type="button" data-document="policy-dialog" aria-haspopup="dialog">Политика конфиденциальности</button>
+        </div>
+      </div>
+      <button class="button booking-cta" type="submit">Оставить заявку</button>
       <p id="form-error" role="alert" class="form-error" hidden></p>
       <p id="form-success" role="status" class="form-success" hidden></p>
     </form>
@@ -1242,7 +1276,30 @@ dialog[open]{animation:window-in .23s var(--ease)}
 <footer class="frame"><a class="wordmark" href="#top">
     <img src="assets/ceresit-shop.svg" width="120" height="50" alt="Ceresit Shop">
     <span>Фактура вживую</span>
-  </a><a class="footer-policy" href="https://ceresitshop.ru/policy" target="_blank" rel="noopener">Политика конфиденциальности</a><a href="#top">К началу</a></footer>
+  </a><button class="footer-policy" type="button" data-document="policy-dialog" aria-haspopup="dialog">Политика конфиденциальности</button><a href="#top">К началу</a></footer>
 <dialog id="product-dialog" aria-labelledby="product-name"><form method="dialog"><button class="close" aria-label="Закрыть карточку"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form><div id="product-content"></div></dialog>
+<dialog class="booking-document" id="policy-dialog" aria-labelledby="policy-title">
+  <form method="dialog"><button class="close" aria-label="Закрыть политику"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <div class="booking-document-body">
+    <h2 id="policy-title">Политика конфиденциальности</h2>
+    <div id="policy-body" class="booking-document-text">
+      <p>Эта политика описывает, как работает форма записи на этой странице проекта «Фактура вживую».</p>
+      <h3>Какие данные используются</h3>
+      <p>В форме можно указать имя, телефон и, по желанию, название компании или бригады. Ответы на вопросы и поля проверяются в браузере.</p>
+      <h3>Что происходит при пробной отправке</h3>
+      <p>Контакты и ответы не отправляются на сервер записи и не сохраняются лендингом. После проверки поля с контактами очищаются. Хостинг может вести технические журналы посещений.</p>
+    </div>
+  </div>
+</dialog>
+<dialog class="booking-document" id="consent-dialog" aria-labelledby="consent-title">
+  <form method="dialog"><button class="close" aria-label="Закрыть текст согласия"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+  <div class="booking-document-body">
+    <h2 id="consent-title">Согласие на обработку персональных данных</h2>
+    <div id="consent-body" class="booking-document-text">
+      <p>В пробной заявке я разрешаю использовать введённые имя, телефон, название компании или бригады и ответы анкеты для проверки заполнения формы в моём браузере.</p>
+      <p>При такой отправке контакты не передаются. Отметку можно снять до нажатия кнопки «Оставить заявку».</p>
+    </div>
+  </div>
+</dialog>
 
 </body></html>
