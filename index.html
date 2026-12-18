@@ -12,7 +12,7 @@
 <meta property="og:title" content="Фактура вживую — мастер-класс по декоративной штукатурке">
 <meta property="og:description" content="Сделайте два выкраса на бесплатном мастер-классе. После занятия получите персональную скидку 20% на декоративные материалы.">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;sha256-Et118D+6imOBvcSMFj9NBYFPAlD0sETfn6MZIKqWi8c=&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; form-action &#39;self&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;sha256-No3JVoOISDr6rAhKzSjFKxn5A0ud2z5gO8GlK3TTzPc=&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; form-action &#39;self&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;">
 <link rel="canonical" href="https://xoxlomaaa.github.io/faktura-vzhivuyu/">
 <meta property="og:url" content="https://xoxlomaaa.github.io/faktura-vzhivuyu/">
 <meta property="og:image" content="https://xoxlomaaa.github.io/faktura-vzhivuyu/assets/preview-social-20.jpg">
@@ -840,7 +840,13 @@ dialog[open]{animation:window-in .23s var(--ease)}
  .under{font-size:.88rem}
  .still { inset: auto 0 0 auto; width: 110%; }
  .still img { height: auto; mask-image: linear-gradient(to bottom, transparent, #000 20%); }
- .hero-discount { top: 13px; right: clamp(16px, 5vw, 31px); transform: rotate(-4deg); }
+ .hero-discount {
+   top: 13px;
+   right: auto;
+   /* Measure the inset from the hero edge, inside the oversized photograph. */
+   left: calc(100% - 100% / 1.1 + clamp(16px, 5vw, 31px));
+   transform: rotate(-4deg);
+ }
 
 
  .hero-visual:before{background-size:510% auto}
@@ -894,6 +900,7 @@ dialog[open]{animation:window-in .23s var(--ease)}
  .hero .booking-cta { white-space: nowrap; }
  .hero .still { inset: 0 0 0 auto; width: 60%; }
  .hero .still img { height: 100%; mask-image: linear-gradient(to right, transparent, #000 34%); }
+ .hero .hero-discount { left: auto; }
 }
 @media (max-width: 470px) {
  .bar { gap: 6px; }
